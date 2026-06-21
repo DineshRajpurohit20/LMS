@@ -1,0 +1,148 @@
+/* ============================================================
+   BookManagement — Premium Styles v2.0
+   ============================================================ */
+
+/* ── Page Header ─────────────────────────────────────────── */
+.bm-page { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+
+.bm-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.bm-header-left h1 { font-family: var(--font-heading); font-size: 28px; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+.bm-header-left p { font-size: 14px; color: var(--text-secondary); }
+.bm-header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* ── Stat cards (top row) ───────────────────────────────── */
+.bm-stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 900px) { .bm-stats-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 500px) { .bm-stats-row { grid-template-columns: 1fr 1fr; } }
+
+.bm-stat-card {
+  padding: 20px 18px; border-radius: var(--radius-lg);
+  display: flex; flex-direction: column; gap: 10px;
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+.bm-stat-card:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+.bm-stat-icon { width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; }
+.bm-stat-icon .material-symbols-outlined { font-size: 24px !important; }
+.bm-stat-num { font-family: var(--font-heading); font-size: 30px; font-weight: 900; color: var(--text-primary); line-height: 1; }
+.bm-stat-label { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+
+/* ── Toolbar (search + filters) ─────────────────────────── */
+.bm-toolbar {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+}
+.bm-search-wrap { flex: 1; min-width: 220px; max-width: 360px; }
+.bm-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.bm-filter-select {
+  padding: 10px 14px; background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); font-size: 13px; font-family: var(--font-body);
+  color: var(--text-primary); outline: none; cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  min-width: 130px;
+}
+.bm-filter-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+
+/* ── Table wrapper ──────────────────────────────────────── */
+.bm-table-wrap {
+  background: var(--surface); border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light); box-shadow: var(--shadow-1); overflow: hidden;
+}
+
+.bm-table-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 24px; border-bottom: 1px solid var(--border-light);
+  background: var(--surface);
+}
+.bm-table-header h3 { font-family: var(--font-heading); font-size: 16px; font-weight: 700; }
+.bm-table-meta { font-size: 13px; color: var(--text-muted); }
+
+.bm-table-scroll { overflow-x: auto; }
+
+.bm-table { width: 100%; border-collapse: collapse; }
+.bm-table thead tr { background: var(--surface-2); border-bottom: 1.5px solid var(--border); }
+.bm-table th {
+  padding: 12px 16px; text-align: left; white-space: nowrap;
+  font-size: 11px; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.bm-table th.sortable { cursor: pointer; user-select: none; }
+.bm-table th.sortable:hover { color: var(--text-primary); }
+.bm-table td { padding: 14px 16px; vertical-align: middle; font-size: 14px; color: var(--text-primary); }
+.bm-table tbody tr { border-bottom: 1px solid var(--border-light); transition: background var(--transition-fast); cursor: pointer; }
+.bm-table tbody tr:last-child { border-bottom: none; }
+.bm-table tbody tr:hover { background: var(--surface-2); }
+
+/* Book cover thumbnail */
+.bm-book-thumb {
+  width: 38px; height: 50px; border-radius: 4px;
+  object-fit: cover; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; overflow: hidden;
+}
+.bm-book-thumb-placeholder {
+  width: 38px; height: 50px; border-radius: 4px;
+  background: var(--primary-container); display: flex; align-items: center; justify-content: center;
+}
+.bm-book-thumb-placeholder .material-symbols-outlined { font-size: 20px !important; color: var(--primary) !important; }
+
+.bm-book-name-cell { display: flex; align-items: center; gap: 12px; }
+.bm-book-name { font-weight: 700; font-size: 14px; color: var(--text-primary); max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bm-book-isbn { font-size: 12px; color: var(--text-muted); margin-top: 2px; font-family: 'Courier New', monospace; }
+
+/* Row actions */
+.bm-row-actions { display: flex; gap: 4px; }
+.bm-action-btn {
+  width: 32px; height: 32px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); transition: background var(--transition-fast), color var(--transition-fast);
+}
+.bm-action-btn:hover { background: var(--surface-3); color: var(--primary); }
+.bm-action-btn.danger:hover { background: var(--error-light); color: var(--error); }
+.bm-action-btn .material-symbols-outlined { font-size: 17px !important; }
+
+/* ── Pagination ─────────────────────────────────────────── */
+.bm-pagination {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; border-top: 1px solid var(--border-light);
+  background: var(--surface-2); flex-wrap: wrap; gap: 12px;
+}
+.bm-pagination-info { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+.bm-pagination-btns { display: flex; gap: 6px; }
+.bm-page-btn {
+  width: 34px; height: 34px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: var(--text-secondary);
+  border: 1px solid var(--border); background: var(--surface);
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+.bm-page-btn:hover { background: var(--primary-container); color: var(--primary); border-color: var(--primary); }
+.bm-page-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: var(--shadow-primary); }
+.bm-page-btn.nav { background: var(--surface-2); }
+
+/* ── Book modal ─────────────────────────────────────────── */
+.bm-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.bm-form-full { grid-column: 1 / -1; }
+@media (max-width: 560px) { .bm-form-grid { grid-template-columns: 1fr; } }
+
+/* ── Book detail panel ──────────────────────────────────── */
+.bm-detail-cover {
+  width: 100%; height: 200px; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--primary-container), var(--surface-3));
+  display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+}
+.bm-detail-cover .material-symbols-outlined { font-size: 72px !important; color: var(--primary) !important; }
+.bm-detail-title { font-family: var(--font-heading); font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+.bm-detail-author { font-size: 15px; color: var(--text-secondary); margin-bottom: 16px; }
+.bm-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.bm-detail-field label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.bm-detail-field p { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-top: 3px; }
+
+/* ── Loading/Empty states ───────────────────────────────── */
+.bm-empty {
+  padding: 80px 24px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.bm-empty-icon { font-size: 64px !important; color: var(--border) !important; }
+.bm-empty-title { font-family: var(--font-heading); font-size: 18px; font-weight: 700; color: var(--text-primary); }
+.bm-empty-sub { font-size: 14px; color: var(--text-muted); }

@@ -1,0 +1,564 @@
+/* ============================================================
+   ProfilePage.css — Bibliotech LMS My Profile
+   ============================================================ */
+
+/* ── Page Layout ────────────────────────────────────────── */
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 40px;
+}
+
+/* ── Hero Card ──────────────────────────────────────────── */
+.profile-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+.profile-hero-banner {
+  height: 120px;
+  background: linear-gradient(135deg, #1e40af 0%, #0ea5e9 50%, #10b981 100%);
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.profile-hero-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 0 32px 28px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.profile-edit-btn {
+  margin-left: auto;
+  margin-top: 16px;
+  align-self: flex-start;
+}
+
+/* ── Avatar ─────────────────────────────────────────────── */
+.profile-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  margin-top: -48px;
+}
+
+.profile-avatar {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #fff;
+  border: 4px solid var(--surface);
+  box-shadow: var(--shadow-3);
+  transition: transform var(--transition-base);
+}
+
+.profile-avatar-wrap:hover .profile-avatar {
+  transform: scale(1.04);
+}
+
+.profile-avatar-edit {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-2);
+  border: 2px solid var(--surface);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.profile-avatar-edit:hover {
+  background: var(--primary-hover);
+  transform: scale(1.1);
+}
+
+/* ── Hero Info ──────────────────────────────────────────── */
+.profile-hero-info {
+  flex: 1;
+  min-width: 0;
+  padding-top: 16px;
+}
+
+.profile-hero-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.profile-hero-name {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.profile-hero-role {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin: 6px 0;
+}
+.profile-hero-role .material-symbols-outlined { color: var(--primary); }
+
+.profile-hero-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.profile-hero-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.profile-hero-meta .material-symbols-outlined {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+/* ── Stats Row ──────────────────────────────────────────── */
+.profile-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.profile-stat-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.profile-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-3);
+}
+
+.profile-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-stat-value {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.profile-stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.profile-stat-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── Two-column layout ──────────────────────────────────── */
+.profile-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .profile-two-col { grid-template-columns: 1fr; }
+}
+
+/* ── Section Cards ──────────────────────────────────────── */
+.profile-section-card {
+  overflow: hidden;
+}
+
+.profile-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-section-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-section-title {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.profile-section-body {
+  padding: 0;
+}
+
+/* ── Info Row ────────────────────────────────────────────── */
+.profile-info-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border-light);
+  transition: background var(--transition-fast);
+}
+.profile-info-row:last-child { border-bottom: none; }
+.profile-info-row:hover { background: var(--surface-2); }
+
+.profile-info-icon {
+  font-size: 20px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  width: 24px;
+}
+
+.profile-info-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile-info-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profile-info-value {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ── Edit Form ──────────────────────────────────────────── */
+.profile-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 24px;
+}
+
+@media (max-width: 640px) {
+  .profile-form-grid { grid-template-columns: 1fr; }
+}
+
+.profile-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profile-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ── Fine Balance ───────────────────────────────────────── */
+.profile-fine-amount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: rgba(245, 158, 11, 0.08);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-fine-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.profile-fine-value {
+  font-size: 32px;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  color: #D97706;
+}
+
+.profile-fine-note {
+  padding: 16px 24px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.profile-fine-note + .btn-primary {
+  margin: 0 24px 20px;
+}
+
+.profile-fine-clear {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.profile-fine-clear p {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+/* ── Book List ──────────────────────────────────────────── */
+.profile-book-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-book-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-light);
+  transition: background var(--transition-fast);
+}
+.profile-book-row:last-child { border-bottom: none; }
+.profile-book-row:hover { background: var(--surface-2); }
+.profile-book-row.overdue { background: rgba(239, 68, 68, 0.03); }
+
+.profile-book-icon { flex-shrink: 0; }
+
+.profile-book-info { flex: 1; min-width: 0; }
+
+.profile-book-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-book-author {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.profile-book-dates {
+  display: flex;
+  gap: 16px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.profile-book-status { flex-shrink: 0; }
+
+/* ── Reading History Grid ───────────────────────────────── */
+.profile-history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.profile-history-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.profile-history-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+
+.profile-history-icon { align-self: center; }
+
+.profile-history-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.profile-history-author {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.profile-history-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.profile-history-stars {
+  display: flex;
+  gap: 2px;
+}
+
+/* ── Activity Feed (librarian) ──────────────────────────── */
+.profile-activity-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-activity-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border-light);
+  transition: background var(--transition-fast);
+  position: relative;
+}
+.profile-activity-row:last-child { border-bottom: none; }
+.profile-activity-row:hover { background: var(--surface-2); }
+
+.profile-activity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.profile-activity-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-activity-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-activity-action {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.profile-activity-detail {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-activity-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── Library Stats (librarian) ──────────────────────────── */
+.profile-lib-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+}
+
+.profile-lib-stat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-lib-stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-lib-stat-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.profile-lib-stat-val {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.profile-lib-stat-bar {
+  height: 8px;
+  background: var(--surface-3);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .profile-hero-body {
+    padding: 0 20px 20px;
+    flex-direction: column;
+  }
+  .profile-hero-name { font-size: 20px; }
+  .profile-hero-meta { gap: 10px; }
+  .profile-edit-btn { margin-left: 0; width: 100%; justify-content: center; }
+  .profile-stats-row { grid-template-columns: repeat(2, 1fr); }
+  .profile-history-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .profile-stats-row { grid-template-columns: 1fr 1fr; }
+  .profile-history-grid { grid-template-columns: 1fr; }
+}
